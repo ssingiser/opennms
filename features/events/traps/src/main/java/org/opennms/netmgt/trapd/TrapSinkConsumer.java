@@ -93,6 +93,9 @@ public class TrapSinkConsumer implements MessageConsumer<TrapInformationWrapper,
 	@Override
 	public void handleMessage(TrapLogDTO messageLog) {
 		try (Logging.MDCCloseable mdc = Logging.withPrefixCloseable(Trapd.LOG4J_CATEGORY)) {
+			// Count all traps in this batch as dispatched (per-trap granularity)
+			trapdInstrumentation.incTrapsDispatched(messageLog.getMessages().size());
+
 			final Log eventLog = toLog(messageLog);
 
 			eventForwarder.sendNowSync(eventLog);
