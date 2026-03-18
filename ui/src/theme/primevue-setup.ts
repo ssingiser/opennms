@@ -26,7 +26,7 @@ import 'primeicons/primeicons.css'
 
 import type { App } from 'vue'
 
-export function setupPrimeVue(app: App) {
+export const setupPrimeVue = (app: App) => {
   app.use(PrimeVue, {
     theme: {
       preset: OpenNMSPreset,
