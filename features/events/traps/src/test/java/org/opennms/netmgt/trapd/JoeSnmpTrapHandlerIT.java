@@ -27,6 +27,7 @@ import org.junit.BeforeClass;
 import org.opennms.netmgt.config.EventConfTestUtil;
 import org.opennms.netmgt.config.api.EventConfDao;
 import org.opennms.netmgt.model.EventConfEvent;
+import org.opennms.netmgt.model.EventConfGlobalSecurity;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.FileSystemResource;
 
@@ -51,8 +52,10 @@ public class JoeSnmpTrapHandlerIT extends TrapHandlerITCase {
     public void setUp() throws Exception {
         List<EventConfEvent> events = EventConfTestUtil.parseResourcesAsEventConfEvents(
                 new FileSystemResource("src/test/resources/org/opennms/netmgt/trapd/eventconf.xml"));
+        List<EventConfGlobalSecurity> eventConfGlobalSecurities = EventConfTestUtil.parseResourcesAsEventConfGlobalSecurities(
+                new FileSystemResource("src/test/resources/org/opennms/netmgt/trapd/eventconf.xml"));
         // Load into DB
-        eventConfDao.loadEventsFromDB(events);
+        eventConfDao.loadEventsFromDB(events, eventConfGlobalSecurities);
         super.setUp();
     }
 
